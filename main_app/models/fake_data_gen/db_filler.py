@@ -9,7 +9,7 @@ DATABASE_URL = "postgresql+asyncpg://glekov:StrongPass123!@localhost:5433/sql_sh
 
 
 engine = create_async_engine(
-    DATABASE_URL, echo=True, echo_pool=False, pool_size=5, max_overflow=10
+    DATABASE_URL, echo=False, echo_pool=False, pool_size=5, max_overflow=10
 )
 session_factory = async_sessionmaker(
     bind=engine,
@@ -61,13 +61,12 @@ async def fill_orders(how_many=100):
 
 async def main():
     async with engine.begin() as conn:
-        # region добавляем данные
-
-        # await fill_users(10000)     # 1
-        # await fill_categories()     # 2
-        # await fill_products(100)    # 3
-        # await fill_addresses(9500)  # 4
-        await fill_orders(5000)  # 5
+        # region блок данных
+        await fill_users(10000)     # 1
+        await fill_categories()     # 2
+        await fill_products(100)    # 3
+        await fill_addresses(9500)  # 4
+        await fill_orders(5000)     # 5
         # endregion
 
 

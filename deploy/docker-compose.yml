@@ -9,4 +9,4 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - F:/pgdata:/var/lib/postgresql/data
+      - D:/pgdata_shop:/var/lib/postgresql/data

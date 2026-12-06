@@ -1,0 +1,14 @@
+@startuml
+title Заказ: от оформления до передачи курьеру
+
+actor "Клиент" as Customer
+participant "Веб-приложение\nshop_luchik" as Shop
+participant "API\nstore-api" as API
+participant "Складская система" as Stock
+participant "Платёжный провайдер" as Payment
+participant "PostgreSQL\nshop_luchik" as DB
+actor "Сотрудник магазина" as Employee
+actor "Курьер" as Courier
+
+
+@enduml
